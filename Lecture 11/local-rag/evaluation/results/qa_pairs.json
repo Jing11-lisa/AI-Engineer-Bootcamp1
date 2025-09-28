@@ -1,0 +1,94 @@
+{
+    "queries": {
+        "a5e33ab5-0b2e-49d7-b62f-0617fbf74afc": "What is the primary focus of the survey conducted by Zhihang Yuan and colleagues as mentioned in the abstract?",
+        "5a1f2a28-71b2-49c0-87d6-d0c8a20773ce": "Describe the significance of introducing a framework based on the Roofline model in the analysis of Large Language Model (LLM) inference.",
+        "f30a7539-3722-44e4-9fb4-250b06e23147": "Identify the institutions associated with the authors of the survey on LLM inference.",
+        "de240d81-5c1c-4eb1-bdae-a6618d6620b7": "Explain how the survey conducted by the authors differs from traditional literature reviews in the context of LLM inference research.",
+        "eb0599d7-1872-4b03-99b5-1ee99a05ad47": "Explain the purpose of the Roofline model framework introduced in the survey and discuss how it aids in the systematic analysis of LLM inference techniques.",
+        "6a33e336-fefc-414c-9aae-e225cf8d1c48": "What are the primary bottlenecks identified in deploying large language models (LLMs) on hardware devices, as highlighted in the survey?",
+        "54d4f3f8-0ca8-4cd1-ae09-a50748299e87": "Describe the methods of model compression and algorithm improvements mentioned in the survey, and explain how they contribute to efficient LLM inference.",
+        "732d258d-5197-4a1c-9626-3e9c1dbd780c": "How does the survey utilize the Roofline model to analyze the impact of system and hardware-level enhancements on memory access and computation for LLMs?",
+        "07110acf-2a38-4ab3-aca0-afc9d5c62cc5": "What is the primary function of the LLM-Viewer tool mentioned in the document, and how is it positioned as a resource for researchers?",
+        "065ff999-d2a1-44ff-ab46-094870352ad0": "Identify and describe the role of the project leader associated with the research on Large Language Models (LLMs) as mentioned in the document.",
+        "4e05ad7f-8b77-4565-a40e-8fab33c99e58": "Discuss the significance of Large Language Models (LLMs) in the advancement of AI, as highlighted in the document.",
+        "2745b427-c058-48a0-82bb-579d51186949": "Explain the components and metrics evaluated by the Roofline Model as outlined in the document, and their relevance to the performance analysis of LLMs.",
+        "d8c4fd16-dd1b-47dc-b701-fb5e75467efa": "Explain the role and purpose of the LLM-Viewer as described in the context information. How does it facilitate the deployment of large language models on specific hardware devices?",
+        "70930cdc-c1f2-4caf-a4fe-55eaaaa9c322": "Discuss the concept of \"memory bandwidth\" and its significance in the context of deploying large language models. How might memory bandwidth impact the performance of such models?",
+        "c9314910-5522-47d5-a78a-a2532fdaf34a": "What are some potential bottlenecks that might arise when deploying a large language model (LLM) on a specified hardware device according to the context information? How can identifying these bottlenecks lead to more efficient inference?",
+        "66692330-894f-4e98-996b-b75aa6c2e49d": "Describe the importance of \"batch size\" and \"sequence length\" in the inference stage of large language models. How might changes in these parameters affect the model's performance and efficiency?",
+        "f611a448-8b3d-4769-aee8-66a2439a0603": "Explain the significance of models like ChatGPT, OPT, BLOOM, and Llama in the development of large language models (LLMs). How do these models contribute to the understanding and generation of human-like text?",
+        "5728dc02-2dae-4233-83d7-a8095a32949b": "Discuss the challenges associated with the inference of large language models, especially those with tens of billions of parameters. What are the implications of these challenges for devices with limited computational capabilities as well as for advanced hardware?",
+        "abf5cf72-4d59-43b3-a3b9-3ac7967824ea": "Analyze the relationship between the size of language models and their capabilities. Why is there a consensus that larger models often lead to enhanced abilities in understanding and generating text?",
+        "139defd1-404a-42ef-b430-97087726219a": "Describe the potential drawbacks of the increasing complexity and scale of large language models, particularly in terms of energy and computational demands. How do these factors impact the deployment and usage of such models?"
+    },
+    "corpus": {
+        "doc_0": "LLM Inference Unveiled: Survey and Roofline Model Insights\nZhihang Yuan1,* Yuzhang Shang2,\u2217 Yang Zhou3,\u2217 Zhen Dong8\nZhe Zhou4 Chenhao Xue4 Bingzhe Wu5 Zhikai Li6 Qingyi Gu6\nYong Jae Lee7 Yan Yan2 Beidi Chen3 Guangyu Sun4 Kurt Keutzer8\n1Infinigence-AI , 2Illinois Institute of Technology,3Carnegie Mellon University, 4Peking University,5Tencent AI Lab,\n6Institute of Automation, CAS, 7University of Wisconsin, Madison, 8University of California, Berkeley.\nAbstract\nThe field of efficient Large Language Model (LLM) in-\nference is rapidly evolving, presenting a unique blend of op-\nportunities and challenges. Although the field has expanded\nand is vibrant, there hasn\u2019t been a concise framework that\nanalyzes the various methods of LLM Inference to provide\na clear understanding of this domain. Our survey stands\nout from traditional literature reviews by not only summa-\nrizing the current state of research but also by introducing a\nframework based on Roofline model for systematic analysis",
+        "doc_1": "out from traditional literature reviews by not only summa-\nrizing the current state of research but also by introducing a\nframework based on Roofline model for systematic analysis\nof LLM inference techniques. This framework identifies the\nbottlenecks when deploying LLMs on hardware devices and\nprovides a clear understanding of practical problems, such\nas why LLMs are memory-bound, how much memory and\ncomputation they need, and how to choose the right hard-\nware. We systematically collate the latest advancements\nin efficient LLM inference, covering crucial areas such as\nmodel compression (e.g., quantization), algorithm improve-\nments (e.g., speculative decoding), and both system and\nhardware-level enhancements (e.g., operator fusion). Our\nsurvey stands out by analyzing these methods with Roofline\nmodel, helping us understand their impact on memory ac-\ncess and computation. This distinctive approach not only\nshowcases the current research landscape but also delivers",
+        "doc_2": "model, helping us understand their impact on memory ac-\ncess and computation. This distinctive approach not only\nshowcases the current research landscape but also delivers\nvaluable insights for practical implementation, positioning\nour work as an indispensable resource for researchers new\nto the field as well as for those seeking to deepen their un-\nderstanding of efficient LLM deployment. The analyze tool,\nLLM-Viewer, is open-sourced.\n1. Introduction\nLarge Language Models (LLMs) have become a corner-\nstone of AI advancement in recent years, reshaping the\nlandscape of machine learning and natural language pro-\n*Equal contribution. Zhihang Yuan (hahnyuan@gmail.com) is the\nproject leader.\nLLM\n(e.g., LLaMA, Vicuna)\nHardware\n(e.g., Nvidia A100,\nIntel 13900K)\nRoofline Model\nComputation\ncapacity\nMemory bandwidth\nLayer Information\nComputation\nInput/Ouput shape\nDependency\nReport\nMax performance\nPerformance\nbottleneck\nMemory footprint\nBatchsize-perf curve\n...\nWeb Viewer\nOptimization Config",
+        "doc_3": "Memory bandwidth\nLayer Information\nComputation\nInput/Ouput shape\nDependency\nReport\nMax performance\nPerformance\nbottleneck\nMemory footprint\nBatchsize-perf curve\n...\nWeb Viewer\nOptimization Config\nQuantization bitwidth\nFlashAttention\nDecoding Method\nInference Config\nBatch size\nSequence length\nInference Stage\nLLM-Viewer\u00a0\nFigure 1. Workflow of our designed LLM-Viewer. Input: the\nconfiguration details for the intended LLM deployment and spe-\ncific hardware device information. Upon receiving these inputs,\nthe LLM-Viewer is designed to precisely analyze and identify the\nbottlenecks associated with deploying the given LLM on the spec-\nified hardware device, facilitating targeted optimizations for effi-\ncient LLM inference.\ncessing (NLP) [Zhao et al., 2023]. This trend can be\ntraced to the success of revolutionary models like Chat-\nGPT [Brown et al., 2020, Ouyang et al., 2022], which pro-\nduce very human-like text through their exceptional un-",
+        "doc_4": "traced to the success of revolutionary models like Chat-\nGPT [Brown et al., 2020, Ouyang et al., 2022], which pro-\nduce very human-like text through their exceptional un-\nderstanding and generation abilities. Following ChatGPT,\nother notable LLMs such as OPT [Zhang et al., 2022],\nBLOOM [Scao et al., 2022], and Llama [Touvron et al.,\n2023a,b] have emerged, further solidifying the consen-\nsus that larger models often lead to enhanced capabilities.\nTherefore, models with tens of billions of parameters are\nbecoming increasingly common. As a result of the vast size\nof these models, they present considerable inference chal-\nlenges, not only for devices with limited computational ca-\npabilities, but also for the most advanced hardware. Be-\ncause of their complexity and scale, as well as their en-\nergy and computational demands, these models are diffi-\narXiv:2402.16363v6  [cs.CL]  1 May 2024"
+    },
+    "relevant_docs": {
+        "a5e33ab5-0b2e-49d7-b62f-0617fbf74afc": [
+            "doc_0"
+        ],
+        "5a1f2a28-71b2-49c0-87d6-d0c8a20773ce": [
+            "doc_0"
+        ],
+        "f30a7539-3722-44e4-9fb4-250b06e23147": [
+            "doc_0"
+        ],
+        "de240d81-5c1c-4eb1-bdae-a6618d6620b7": [
+            "doc_0"
+        ],
+        "eb0599d7-1872-4b03-99b5-1ee99a05ad47": [
+            "doc_1"
+        ],
+        "6a33e336-fefc-414c-9aae-e225cf8d1c48": [
+            "doc_1"
+        ],
+        "54d4f3f8-0ca8-4cd1-ae09-a50748299e87": [
+            "doc_1"
+        ],
+        "732d258d-5197-4a1c-9626-3e9c1dbd780c": [
+            "doc_1"
+        ],
+        "07110acf-2a38-4ab3-aca0-afc9d5c62cc5": [
+            "doc_2"
+        ],
+        "065ff999-d2a1-44ff-ab46-094870352ad0": [
+            "doc_2"
+        ],
+        "4e05ad7f-8b77-4565-a40e-8fab33c99e58": [
+            "doc_2"
+        ],
+        "2745b427-c058-48a0-82bb-579d51186949": [
+            "doc_2"
+        ],
+        "d8c4fd16-dd1b-47dc-b701-fb5e75467efa": [
+            "doc_3"
+        ],
+        "70930cdc-c1f2-4caf-a4fe-55eaaaa9c322": [
+            "doc_3"
+        ],
+        "c9314910-5522-47d5-a78a-a2532fdaf34a": [
+            "doc_3"
+        ],
+        "66692330-894f-4e98-996b-b75aa6c2e49d": [
+            "doc_3"
+        ],
+        "f611a448-8b3d-4769-aee8-66a2439a0603": [
+            "doc_4"
+        ],
+        "5728dc02-2dae-4233-83d7-a8095a32949b": [
+            "doc_4"
+        ],
+        "abf5cf72-4d59-43b3-a3b9-3ac7967824ea": [
+            "doc_4"
+        ],
+        "139defd1-404a-42ef-b430-97087726219a": [
+            "doc_4"
+        ]
+    },
+    "mode": "text"
+}

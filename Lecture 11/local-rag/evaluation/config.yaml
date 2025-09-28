@@ -1,0 +1,18 @@
+# RAG Evaluation Pipeline Configuration
+
+# Document processing
+pdf_path: "./assets/LLM Inference Unveiled Survey and Roofline Model Insights.pdf"
+chunk_size: 1000
+chunk_overlap: 200
+
+# LLM configuration
+llm_model: "gpt-4o"
+embedding_model: "openai_embedding"
+
+# API configuration
+api_url: "http://localhost:8000"
+api_timeout: 3000
+
+# Evaluation configuration
+questions_per_chunk: 4
+output_dir: "./results"
